@@ -1732,8 +1732,9 @@ func (s *Server) handleCreateTick(w http.ResponseWriter, r *http.Request) {
 
 	// Generate unique ID
 	idGen := tick.NewIDGenerator(nil)
+	taken := tick.IDTaken(filepath.Dir(s.tickDir))
 	newID, _, err := idGen.Generate(func(id string) bool {
-		return existingIDs[id]
+		return existingIDs[id] || taken(id)
 	}, 3)
 	if err != nil {
 		http.Error(w, fmt.Sprintf("Failed to generate tick ID: %v", err), http.StatusInternalServerError)

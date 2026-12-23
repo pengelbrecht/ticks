@@ -199,7 +199,7 @@ abcdefghijklmnopqrstuvwxyz0123456789  (36 chars)
 **Algorithm:**
 
 1. Generate random 3-char ID from base36
-2. Check collision against existing files in `.tick/issues/`
+2. Check collision against existing files in `.tick/issues/` and against origin's default branch as last fetched
 3. If collision, regenerate (up to 3 attempts)
 4. If still colliding, extend to 4 chars
 

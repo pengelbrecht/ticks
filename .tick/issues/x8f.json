@@ -1,0 +1,14 @@
+{
+  "id": "x8f",
+  "title": "tk import looks for a free id in the working tree only",
+  "gloss": "import: id free on origin",
+  "description": "tk create and the board also ask origin for used ids (5fj). tk import and the import in tk init (internal/beads/import.go) still check the working tree only.",
+  "status": "open",
+  "priority": 2,
+  "type": "bug",
+  "owner": "noreply@anthropic.com",
+  "acceptance_criteria": "Both imports use tick.IDTaken; a test with a checkout that is behind.",
+  "created_by": "noreply@anthropic.com",
+  "created_at": "2026-12-23T08:25:13.071525518Z",
+  "updated_at": "2026-12-23T08:25:13.071525518Z"
+}

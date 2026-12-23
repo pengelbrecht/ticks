@@ -1,0 +1,14 @@
+{
+  "id": "soy",
+  "title": "tk merge-file: two new ticks with the same id leave no conflict markers",
+  "gloss": "same id on both sides",
+  "description": "When both sides add a tick with the same id, git calls the merge driver with an empty base. tk merge-file stops with 'failed to read base' and git reports the conflict, but the file then holds only our tick, without markers: adding it loses the other one. Without the driver git writes ordinary markers.",
+  "status": "open",
+  "priority": 2,
+  "type": "bug",
+  "owner": "noreply@anthropic.com",
+  "acceptance_criteria": "Two sides that add the same id with different ticks: the merge stops, and both ticks can be read from the file or from the message. A test runs git merge with the driver installed.",
+  "created_by": "noreply@anthropic.com",
+  "created_at": "2026-12-23T08:25:13.012664134Z",
+  "updated_at": "2026-12-23T08:25:13.012664134Z"
+}
