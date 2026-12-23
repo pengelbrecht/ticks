@@ -173,10 +173,7 @@ func runCreate(cmd *cobra.Command, args []string) error {
 
 	store := tick.NewStore(filepath.Join(root, ".tick"))
 	gen := tick.NewIDGenerator(nil)
-	id, newLen, err := gen.Generate(func(candidate string) bool {
-		_, err := os.Stat(filepath.Join(root, ".tick", "issues", candidate+".json"))
-		return err == nil
-	}, cfg.IDLength)
+	id, newLen, err := gen.Generate(tick.IDTaken(root), cfg.IDLength)
 	if err != nil {
 		return fmt.Errorf("failed to generate id: %w", err)
 	}

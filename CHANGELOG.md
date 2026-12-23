@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **`tk create` no longer hands out an id that origin already uses (5fj).** It looked for a free id in its own working tree only, so a checkout that was behind could give a new tick the id of another one. It now also asks origin's default branch (`origin/HEAD`, `main` and `master`, whichever exist) as last fetched, without network; the local board does the same. `tk import` still looks in the working tree only.
+- **`tk merge-file` merges field by field (#102).** A field that only one side changed keeps that change. Before, most fields came from the side updated last, and a reopen, a lower priority or a removed label on one side was undone, so an owner, a status or a description could be put back without a word. Notes that only one side added to are no longer doubled; notes that both sides added to are still joined whole, so the part they share appears twice. Keys this version does not know are carried through the merge.
+- **`tk merge-activity` keeps two different entries that share time, tick, action and actor (#102).**
+
+### Changed
+
+- **`tk create` and `tk update` warn when a long title has no gloss (#101).**
+- **Building from source needs Go 1.26** (`go.mod`, since #102); the release is built with the newest 1.26.
+
 ## [0.32.0] - 2026-09-26
 
 ticks is now the tracker and nothing else. Running epics — waves, workers,

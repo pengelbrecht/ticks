@@ -1,0 +1,14 @@
+{
+  "id": "5fj",
+  "title": "tk create hands out an id that origin already uses",
+  "gloss": "id free on origin too",
+  "description": "tk create only looks in its own working tree for a free id. A checkout that is behind does not have origin's newer ticks, so an id that looks free there can already name another tick. Once the two meet, one file stands for two different ticks: the merge stops with a conflict, and one of the two is easily lost. Seen in practice in a shared checkout that was a few hundred ticks behind. The local board's create has the same gap.",
+  "status": "open",
+  "priority": 1,
+  "type": "bug",
+  "owner": "noreply@anthropic.com",
+  "acceptance_criteria": "tk create and the board refuse an id that exists on origin's default branch (origin/HEAD, main and master, whichever exist) as last fetched. No network. Without git, without a remote or without a fetched default branch the working tree alone counts, as before. Tests: a checkout that is behind, a store in a subfolder, a folder without git.",
+  "created_by": "noreply@anthropic.com",
+  "created_at": "2026-12-23T08:16:25.490863714Z",
+  "updated_at": "2026-12-23T08:16:25.490863714Z"
+}
